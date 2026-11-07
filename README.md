@@ -1,5 +1,6 @@
-## Money Transfer Service
-REST API for working with account operations
+# Money Transfer API
+
+A Kotlin REST API for creating accounts, managing balances and transferring money between accounts.
 
 <p>
   <a href="https://buymeacoffee.com/lucky_1uck">
@@ -7,77 +8,63 @@ REST API for working with account operations
   </a>
 </p>
 
-### Technologies
-- Kotlin
-- Spring Boot
-- Maven
-- H2 in-memory database
-- Liquibase
-- JUnit
-- Docker
+## Stack
 
-**Building**
--
-    git clone https://github.com/Sunagatov/MoneyTransfer.git
-    cd MoneyTransfer
-    mvn clean install
+Kotlin 1.4 · Java 11 · Spring Boot 2.5 · Spring Data JPA · H2 · Liquibase · Maven
 
-**Running**
--
-    1) Build an docker image with the following command:
-         'docker build -t money-transfer .'
+## Run locally
 
-    2) Then we can run it by running the following command:
-         'docker run -p 8080:8080 money-transfer'
+Install JDK 11 and Maven, then run from the repository root:
 
-    3) Then we can open Money Transfer Service API by running the following command:
-         'start "" "http://localhost:8080/swagger-ui/"'
-    
+```bash
+mvn clean install
+mvn spring-boot:run
+```
 
-**API**
--
+The API uses Spring Boot's default HTTP port `8080`. The local database is
+in-memory H2, initialized with the supplied schema and Liquibase changes.
+Its data is discarded when the application stops.
 
-**Get an existing account details**
+## Endpoints
 
-    GET localhost:8080/accounts/{id}
+| Method | Path | Action |
+| --- | --- | --- |
+| `GET` | `/accounts` | List accounts |
+| `GET` | `/accounts/{id}` | Retrieve one account |
+| `POST` | `/accounts` | Create an account |
+| `PATCH` | `/accounts/transfer-money` | Transfer between accounts |
+| `PATCH` | `/accounts/add-money` | Add funds |
+| `PATCH` | `/accounts/withdraw-money` | Withdraw funds |
+| `DELETE` | `/accounts/{id}` | Delete an account |
+| `DELETE` | `/accounts` | Delete all accounts |
 
-**Get all existing accounts**
+See [DTO.kt](src/main/kotlin/com/bsf/moneytransfer/dto/DTO.kt) for request and
+response fields. Springfox is included for API documentation.
 
-    GET localhost:8080/accounts
+## Docker
 
-**Create a new account**
+Build the application first, then build and run its image:
 
-    POST localhost:8080/accounts
+```bash
+docker build -t money-transfer .
+docker run --rm -p 8080:8080 money-transfer
+```
 
-**Transfer money from one account to another**
+The existing Dockerfile uses Java 8 while the Maven project declares Java 11.
+Align the container runtime with the build JDK before relying on this image.
 
-    PATCH localhost:8080/accounts/transfer-money
+## Development
 
-**Add money to an existing account**
-
-    PATCH localhost:8080/accounts/add-money
-
-**Withdraw money from an existing account**
-
-    PATCH localhost:8080/accounts/withdraw-money
-
-**Delete all existing accounts**
-
-    DELETE localhost:8080/accounts
-
-**Delete existing account by id**
-
-    DELETE localhost:8080/accounts/{id}
-
----
+- [Kotlin source](src/main/kotlin): account controllers, services and persistence.
+- [Resources](src/main/resources): application configuration and database initialization.
+- [Tests](src/test): automated checks, runnable with `mvn test`.
 
 ## ☕ Support the project
 
-If this project helps you learn or inspires your own work, you can support its development.
+If this project helps you learn or build, you can support its development.
 
 <p>
   <a href="https://buymeacoffee.com/lucky_1uck">
     <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
   </a>
 </p>
-
