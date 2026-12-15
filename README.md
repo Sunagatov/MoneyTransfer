@@ -12,11 +12,29 @@
     <a href="pom.xml"><img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-357A38?style=flat-square"></a>
   </p>
   <p>
+    <a href="https://github.com/Sunagatov/MoneyTransfer/releases/latest"><img src="https://img.shields.io/github/v/release/Sunagatov/MoneyTransfer?style=flat-square&amp;logo=github&amp;label=Release" alt="Latest release"></a>
+    <a href="https://github.com/users/Sunagatov/packages/container/package/moneytransfer"><img src="https://img.shields.io/badge/GHCR-Linux%20AMD64-2563A5?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Linux AMD64 container packages"></a>
+  </p>
+  <p>
     <a href="https://buymeacoffee.com/lucky_1uck">
       <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
     </a>
   </p>
 </div>
+
+<a name="release-files"></a>
+
+## 📦 Release downloads
+
+[Release notes and files](https://github.com/Sunagatov/MoneyTransfer/releases/latest) · [Image digests](https://github.com/Sunagatov/MoneyTransfer/releases/download/v2026.12.15/images.lock.json) · [SHA256SUMS](https://github.com/Sunagatov/MoneyTransfer/releases/download/v2026.12.15/SHA256SUMS)
+
+[Linux AMD64 image](https://github.com/users/Sunagatov/packages/container/package/moneytransfer) · [Executable JAR](https://github.com/Sunagatov/MoneyTransfer/releases/download/v2026.12.15/moneytransfer-2026.12.15.jar)
+
+```sh
+docker pull ghcr.io/sunagatov/moneytransfer:2026.12.15
+```
+
+The released image and JAR use Java 11. Use the [tagged Dockerfile](https://github.com/Sunagatov/MoneyTransfer/blob/v2026.12.15/Dockerfile) to rebuild the image. The H2 database is temporary.
 
 ## 🧮 Check a transfer locally
 
@@ -66,7 +84,7 @@ docker build -t money-transfer .
 docker run --rm -p 8080:8080 money-transfer
 ```
 
-The existing Dockerfile uses Java 8 while the Maven project declares Java 11.
+The Dockerfile on the main branch uses Java 8 while the Maven project declares Java 11.
 Align the container runtime with the build JDK before relying on this image.
 
 ## Development
