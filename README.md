@@ -1,12 +1,28 @@
-# Money Transfer API
+<div align="center">
+  <h1>Money Transfer API</h1>
+  <p><strong>💸 Explore account creation, balance changes and transfers in a Kotlin REST API.</strong></p>
+  <p>
+    <a href="#run-locally">🚀 Run locally</a> ·
+    <a href="#endpoints">📖 Endpoints</a> ·
+    <a href="src/test/kotlin/com/bsf/moneytransfer/service/AccountServiceTest.kt">🧪 Tests</a> ·
+    <a href="https://github.com/Sunagatov/MoneyTransfer/issues">🐛 Issues</a>
+  </p>
+  <p>
+    <a href="pom.xml"><img alt="Kotlin" src="https://img.shields.io/badge/Kotlin-6941A5?style=flat-square"></a>
+    <a href="pom.xml"><img alt="Spring Boot" src="https://img.shields.io/badge/Spring_Boot-357A38?style=flat-square"></a>
+  </p>
+  <p>
+    <a href="https://buymeacoffee.com/lucky_1uck">
+      <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
+    </a>
+  </p>
+</div>
 
-A Kotlin REST API for creating accounts, managing balances and transferring money between accounts.
+## 🧮 Check a transfer locally
 
-<p>
-  <a href="https://buymeacoffee.com/lucky_1uck">
-    <img src="https://img.shields.io/badge/Support_the_project-FFDD00?style=for-the-badge&amp;logo=buymeacoffee&amp;logoColor=black" alt="Support the project" width="260" height="40">
-  </a>
-</p>
+Use two test accounts in the in-memory database. With starting balances of 100 and 20, a transfer of 30 from the first account to the second should leave **70 and 50**. The combined balance stays at **120**.
+
+Look up the request fields in [the DTOs](src/main/kotlin/com/bsf/moneytransfer/dto/DTO.kt), follow `PATCH /accounts/transfer-money` through [the controller](src/main/kotlin/com/bsf/moneytransfer/controller/AccountController.kt), and compare the behaviour with [the service tests](src/test/kotlin/com/bsf/moneytransfer/service/AccountServiceTest.kt).
 
 ## Stack
 
